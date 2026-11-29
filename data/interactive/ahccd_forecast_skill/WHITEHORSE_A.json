@@ -1,6 +1,6 @@
 {
   "station_id": "WHITEHORSE_A",
-  "generated_utc": "2026-11-28T10:00:08+00:00",
+  "generated_utc": "2026-11-29T10:00:07+00:00",
   "meaning": "Forecast snapshot downloaded on the preceding local calendar day",
   "days": [
     {
@@ -239,6 +239,20 @@
         "icon": -10.55,
         "ukmo": -6.88,
         "google": -6.9
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "issue_date_local": "2026-11-29",
+      "downloaded_utc": "2026-11-29T10:00:03+00:00",
+      "models": {
+        "ecmwf": -9.08,
+        "gefs": -9.22,
+        "geps": -11.28,
+        "aifs": -10.09,
+        "icon": -9.02,
+        "ukmo": -8.51,
+        "google": -8.51
       }
     }
   ]
