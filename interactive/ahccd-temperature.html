@@ -430,7 +430,7 @@
       <div>
         <h1>Daily temperature observations and forecasts</h1>
         <p class="subtitle">
-          Compare daily observations with historical conditions and seven global ensemble forecasts.
+          Compare daily observations with historical conditions, seven global ensemble forecasts and official Environment Canada forecasts.
         </p>
       </div>
       <a class="back-link" href="https://climateyukon.github.io/Climate_Dashboard/">Back to dashboard</a>
@@ -484,7 +484,7 @@
 
     <section class="card" id="forecast-controls" style="display:none">
       <div class="forecast-heading">
-        <h2>Ensemble models</h2>
+        <h2>Weather forecasts</h2>
         <div class="forecast-actions">
           <button type="button" id="forecast-select-all">Show all models</button>
           <button type="button" id="forecast-select-core">Core models</button>
@@ -493,9 +493,9 @@
       <div id="forecast-model-options" class="forecast-model-grid"></div>
       <div class="forecast-actions">
         <label><input type="checkbox" id="forecast-bands"> Show P10-P90 uncertainty bands</label>
-        <label><input type="checkbox" id="forecast-multimodel" checked> Show equal-weight multi-model mean</label>
+        <label><input type="checkbox" id="forecast-multimodel" checked> Show equal-weight ensemble model mean</label>
       </div>
-      <p id="forecast-model-note">Select individual models. Each model contributes one mean regardless of member count.</p>
+      <p id="forecast-model-note">Select individual forecasts. Each ensemble model contributes one mean regardless of member count.</p>
     </section>
     <section class="card">
       <div id="graph-title"></div>
@@ -506,7 +506,7 @@
 
     <section class="card" id="forecast-agreement-card" style="display:none">
       <h2>Model agreement by day</h2>
-      <p class="agreement-intro">Each tile shows how many selected model means are above or below the daily historical normal. This is not a probability forecast.</p>
+      <p class="agreement-intro">Each tile shows how many selected ensemble model means are above or below the daily historical normal. The official ECCC forecast is excluded from this calculation. This is not a probability forecast.</p>
       <div class="agreement-key" aria-label="Agreement colours">
         <span class="agreement-key-item"><i class="agreement-swatch above"></i> Above normal</span>
         <span class="agreement-key-item"><i class="agreement-swatch below"></i> Below normal</span>
@@ -559,6 +559,17 @@
       (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).
       Daily means and P10-P90 member ranges calculated from the available ensemble members.
       Forecasts may differ from station observations, especially during Yukon winter inversions.
+        <p>
+          ECCC official regional forecasts via
+          <a href="https://eccc-msc.github.io/open-data/msc-data/meteocode/readme_meteocode-datamartcsv_en/"
+             target="_blank" rel="noopener">Meteocode</a>.
+          Daily mean temperatures are calculated from 24 hourly
+          values in Yukon local time, using forecasts selected
+          before the 03:00 Yukon cutoff. Only complete calendar
+          days are displayed.
+          <a href="forecast-benchmark.html">Compare forecast accuracy</a>.
+        </p>
+
     </section>
   </main>
 

@@ -7,6 +7,14 @@ const forecastModels = [
   {key: "icon", label: "DWD ICON", color: "#a16c08", band: "rgba(161,108,8,.13)", core: false},
   {key: "ukmo", label: "UK MOGREPS-G", color: "#bf4177", band: "rgba(191,65,119,.13)", core: false},
   {key: "google", label: "WeatherNext 2 (AI)", color: "#c14e30", band: "rgba(193,78,48,.13)", core: false}
+,
+  {
+    key: "eccc_official",
+    label: "ECCC official",
+    color: "#a61b29",
+    core: true,
+    official: true
+  }
 ];
 let forecastRequestId = 0;
 const forecastCache = new Map();
@@ -65,6 +73,58 @@ function modelDailyData(raw, startDate) {
     p90: days.map((date) => byDate.has(date) ? raw.p90[byDate.get(date)] : null)
   };
 }
+async function addOfficialForecast(forecast, stationId) {
+
+  forecast.errors = forecast.errors || {};
+
+  try {
+
+    const response = await fetch(
+      withCacheBuster(
+        `../data/interactive/ahccd_forecast_benchmark/${stationId}.json`
+      ),
+      {cache: "no-store"}
+    );
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const benchmark = await response.json();
+
+    const rows = benchmark.rows.filter(row =>
+      row.issue_date_local === forecast.issue_date_local &&
+      Number.isFinite(row.models?.eccc_official)
+    ).sort((a, b) => a.date.localeCompare(b.date));
+
+    if (rows.length) {
+
+      forecast.models.eccc_official = {
+        label: "ECCC official",
+        time: rows.map(row => row.date),
+        mean: rows.map(row => row.models.eccc_official),
+        p10: rows.map(() => null),
+        p90: rows.map(() => null),
+        member_count: 1
+      };
+
+    } else {
+
+      forecast.errors.eccc_official =
+        "No matching official forecast for this station and date.";
+
+    }
+
+  } catch (error) {
+
+    forecast.errors.eccc_official =
+      `Official forecast unavailable: ${error.message}`;
+
+  }
+
+  return forecast;
+}
+
 function loadForecast(stationId) {
   if (!forecastCache.has(stationId)) {
     const promise = fetch(
@@ -73,7 +133,7 @@ function loadForecast(stationId) {
     ).then((response) => {
       if (!response.ok) throw new Error(`Forecast file for ${stationId}: HTTP ${response.status}`);
       return response.json();
-    });
+    }).then(forecast => addOfficialForecast(forecast, stationId));
     forecastCache.set(stationId, promise);
   }
   return forecastCache.get(stationId);
@@ -86,11 +146,22 @@ function showModelAvailability(forecast) {
     document.getElementById(`forecast-label-${m.key}`).title = available
       ? m.label : (forecast.errors[m.key] || "Not available from Open-Meteo");
   });
-  const available = Object.keys(forecast.models);
-  const missing = forecastModels.filter((m) => !available.includes(m.key)).map((m) => m.label);
-  document.getElementById("forecast-model-note").textContent = missing.length
-    ? `Available: ${available.length}/7. Unavailable in this download: ${missing.join(", ")}. Each model has equal weight, not each member.`
-    : "All seven models downloaded. Model averages and agreement give each selected model one vote, not each member.";
+  const ensembles = forecastModels.filter(m => !m.official);
+  const available = ensembles.filter(m => forecast.models[m.key]);
+  const missing = ensembles.filter(m => !forecast.models[m.key]);
+
+  const ensembleNote = `${available.length}/${ensembles.length} ensemble models available.`;
+
+  const officialNote = forecast.models.eccc_official
+    ? " Official ECCC regional forecast available."
+    : " No official ECCC forecast available for this station and date.";
+
+  document.getElementById("forecast-model-note").textContent =
+    ensembleNote +
+    (missing.length ? ` Missing: ${missing.map(m => m.label).join(", ")}.` : "") +
+    officialNote +
+    " The official forecast is excluded from ensemble agreement and the multi-model mean.";
+
 }
 
 // 3. Readable daily agreement grouped into three 7-day rows.
@@ -170,7 +241,7 @@ async function updateForecastPlot() {
   showModelAvailability(forecast);
   const selectedKeys = checkedModelKeys(forecast);
   if (!selectedKeys.length) {
-    showError("Select at least one available ensemble model.");
+    showError("Select at least one available forecast.");
     setStatus("Choose a model to display its forecast.");
     return;
   }
@@ -189,7 +260,9 @@ async function updateForecastPlot() {
     key, modelDailyData(forecast.models[key], firstForecast)
   ]));
   const modelMeansByDate = new Map(forecastDates.map((date, i) => [
-    date, selectedKeys.flatMap((key) => {
+    date, selectedKeys
+      .filter(key => key !== "eccc_official")
+      .flatMap((key) => {
       const value = forecastByModel.get(key).mean[i];
       return finiteValue(value) ? [{key, value:Number(value)}] : [];
     })
@@ -205,7 +278,9 @@ async function updateForecastPlot() {
   const traces = [
     ...makeBandTraces(series.x, series.p01_tas, series.p99_tas, "rgba(120,130,140,.18)")
   ];
-  if (showBands) selectedKeys.forEach((key) => {
+  if (showBands) selectedKeys
+    .filter(key => key !== "eccc_official")
+    .forEach((key) => {
     const m = forecastModels.find((item) => item.key === key);
     const data = forecastByModel.get(key);
     traces.push(...makeBandTraces(data.time, data.p10, data.p90, m.band));
@@ -227,9 +302,15 @@ async function updateForecastPlot() {
     const data = forecastByModel.get(key);
     traces.push({
       x: data.time, y: data.mean, type: "scatter", mode: "lines",
-      line: {color: m.color, width: 2.5}, showlegend: false, connectgaps: false,
+      line: {
+        color: m.color,
+        width: m.official ? 3.5 : 2.5,
+        dash: m.official ? "dash" : "solid"
+      }, showlegend: false, connectgaps: false,
       customdata: data.p10.map((p10, i) => [p10, data.p90[i]]),
-      hovertemplate: `%{x|%b %-d}<br>${m.label}: %{y:.1f} C<br>Member P10-P90: %{customdata[0]:.1f} to %{customdata[1]:.1f} C<extra></extra>`
+      hovertemplate: m.official
+        ? `%{x|%b %-d}<br>ECCC official: %{y:.1f} C<br>Regional public forecast<extra></extra>`
+        : `%{x|%b %-d}<br>${m.label}: %{y:.1f} C<br>Member P10-P90: %{customdata[0]:.1f} to %{customdata[1]:.1f} C<extra></extra>`
     });
   });
   if (showMulti) traces.push({
@@ -273,14 +354,14 @@ async function updateForecastPlot() {
   // 5. Legend and outlook in the existing dashboard cards.
   document.getElementById("graph-title").innerHTML =
     `<div class="main-title">${stationName}: 10 days observed + 21 days forecast</div>` +
-    `<div class="sub-title">Daily mean temperature, ${baselineLabel()} normal and independent ensemble guidance. Each line ends at the model's available horizon.</div>`;
+    `<div class="sub-title">Daily mean temperature, ${baselineLabel()} normal, ensemble guidance and official ECCC forecasts. Each line ends at the model's available horizon.</div>`;
   document.getElementById("custom-legend").innerHTML =
     legendItem("Historical P1-P99", "band", "rgba(120,130,140,.18)") +
     legendItem("Daily normal", "line", "#68737f", {dash: true}) +
     legendItem("Observed", "line", "#c97912") +
     selectedKeys.map((key) => {
       const m = forecastModels.find((item) => item.key === key);
-      return legendItem(m.label, "line", m.color);
+      return legendItem(m.label, "line", m.color, {dash: Boolean(m.official)});
     }).join("") +
     (showMulti ? legendItem("Multi-model mean (2+)", "line", "#101827") : "") +
     (showBands ? legendItem("Member P10-P90", "band", "rgba(90,100,120,.20)") : "");
@@ -297,7 +378,9 @@ async function updateForecastPlot() {
     const model = forecast.models[key];
     const data = forecastByModel.get(key);
     const available = data.mean.filter(finiteValue).length;
-    return `${model.label}: ${available} days, ${model.member_count} members`;
+    return key === "eccc_official"
+      ? `ECCC official: ${available} days, regional forecast`
+      : `${model.label}: ${available} days, ${model.member_count} members`;
   });
   document.querySelector("#summary-card h2").textContent = "Multi-model forecast outlook";
   document.getElementById("temperature-summary").innerHTML =
@@ -306,7 +389,7 @@ async function updateForecastPlot() {
     `<p>Observed dates: ${chartDates[0]} to ${chartDates[9]}. Forecast dates: ${forecastDates[0]} to ${forecastDates[20]}. ` +
     `Forecasts and observed station temperatures have different sources and can have local biases, particularly during valley inversions. ` +
     `Forecast values never enter historical rankings. P10-P90 shows within-model member spread, not a calibrated confidence interval. ` +
-    `The multi-model mean requires 2+ available selected models; the models are not fully independent.</p>`;
+    `The multi-model mean requires 2+ selected ensemble models and excludes the official ECCC forecast; the models are not fully independent.</p>`;
   document.getElementById("summary-card").style.display = "block";
   document.getElementById("error-box").style.display = "none";
   const todayParts = Object.fromEntries(
