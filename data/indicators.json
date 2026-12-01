@@ -43,6 +43,26 @@
     "sort_order": 10
   },
   {
+    "id": "forecast_benchmark",
+    "card_type": "interactive",
+    "title": "Weather forecast benchmark",
+    "subtitle": "Interactive forecast verification",
+    "description": "Compare weather forecast accuracy across Yukon communities, forecasting systems, seasons and forecast lead times.",
+    "date_label": "Updated 2026-12-01",
+    "updated_date": "2026-12-01",
+    "source": "Open-Meteo, ECCC and AHCCD",
+    "preview_image": "interactive/forecast-benchmark-preview.png",
+    "tags": [
+      "Temperature",
+      "Forecasts",
+      "Model verification",
+      "Yukon"
+    ],
+    "plot_count": 1,
+    "href": "interactive/forecast-benchmark.html",
+    "sort_order": 11
+  },
+  {
     "id": "northern_warming_comparisons",
     "card_type": "indicator",
     "title": "Northern warming comparisons",

@@ -17,7 +17,7 @@ SOURCE = Path('data/interactive/ahccd_ensemble_forecasts')
 OUTPUT = Path('data/interactive/ahccd_forecast_benchmark')
 MODELS = (
     'ecmwf', 'gefs', 'geps', 'aifs',
-    'icon', 'ukmo', 'google', 'eccc_official'
+    'icon', 'ukmo', 'google', 'eccc_official', 'gdps', 'rdps', 'hrdps', 'ifs_det', 'aifs_det', 'gfs_det'
 )
 
 ECCC_ARCHIVE = Path(
@@ -52,7 +52,7 @@ def finite(value):
 archive = defaultdict(dict)
 
 
-def store(station, valid, issue, model, value, stamp, p10=None, p90=None):
+def store(station, valid, issue, model, value, stamp, p10=None, p90=None, metadata=None):
     lead = (date.fromisoformat(valid) - date.fromisoformat(issue)).days
     if lead < 1 or model not in MODELS or not finite(value):
         return
@@ -66,6 +66,7 @@ def store(station, valid, issue, model, value, stamp, p10=None, p90=None):
     archive[station][key] = {
         'mean': value, 'downloaded_utc': timestamp.astimezone(timezone.utc).isoformat(),
         'p10': p10 if finite(p10) else None, 'p90': p90 if finite(p90) else None,
+        **({'source_metadata': metadata} if metadata is not None else {}),
     }
 
 
@@ -91,7 +92,7 @@ def ingest_existing():
                 if model == 'eccc_official':
                     continue
                 store(payload['station_id'], row['date'], row['issue_date_local'], model, value,
-                      row['downloaded_utc'][model], row.get('p10', {}).get(model), row.get('p90', {}).get(model))
+                      row['downloaded_utc'][model], row.get('p10', {}).get(model), row.get('p90', {}).get(model), row.get('source_metadata', {}).get(model))
 
 
 def ingest_eccc_official():
@@ -152,6 +153,40 @@ def ingest_eccc_official():
     print(f'ECCC official daily forecasts: {count}')
 
 
+def ingest_deterministic():
+
+    folder = Path(
+        '/FOME/jupyter/Apps/Forecast_Benchmark/'
+        'Data/interim/deterministic'
+    )
+
+    count = 0
+
+    for path in sorted(folder.glob('*.json')):
+
+        payload = json.loads(path.read_text())
+
+        for record in payload['records']:
+
+            store(
+                record['station_id'],
+                record['date'],
+                payload['issue_date_local'],
+                payload['model'],
+                record['mean'],
+                record['downloaded_utc'],
+                metadata={
+                    'source': 'Open-Meteo Forecast API',
+                    'api_model': payload['api_model'],
+                    'aggregation': '24-hour local daily mean',
+                },
+            )
+
+            count += 1
+
+    print(f'Deterministic daily forecasts: {count}')
+
+
 def ingest_history():
     # Only mainline history of the checked-out branch. Deleted paths are excluded.
     # This recovers committed snapshots, not uncommitted or overwritten downloads.
@@ -194,7 +229,7 @@ def publish():
                        'Ensemble forecasts: earliest saved valid download '
                        'by local issue date. ECCC official: latest eligible '
                        'forecast file before the 03:00 Yukon cutoff. '
-                       'Lead is measured in local calendar days.'
+                       'Deterministic forecasts: archived Open-Meteo snapshots. Lead is measured in local calendar days.'
                    ),
                    'rows': ordered}
         path = out / f'{station}.json'
@@ -217,6 +252,7 @@ def main():
     for path in sorted((ROOT / SOURCE).glob('*.json')):
         ingest_snapshot(json.loads(path.read_text()))
     ingest_eccc_official()
+    ingest_deterministic()
     publish()
 
 
