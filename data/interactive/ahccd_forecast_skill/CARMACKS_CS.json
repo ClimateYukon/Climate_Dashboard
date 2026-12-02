@@ -1,6 +1,6 @@
 {
   "station_id": "CARMACKS_CS",
-  "generated_utc": "2026-12-01T10:00:08+00:00",
+  "generated_utc": "2026-12-02T10:00:08+00:00",
   "meaning": "Forecast snapshot downloaded on the preceding local calendar day",
   "days": [
     {
@@ -281,6 +281,20 @@
         "icon": -14.01,
         "ukmo": -9.84,
         "google": -12.97
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "issue_date_local": "2026-12-02",
+      "downloaded_utc": "2026-12-02T10:00:03+00:00",
+      "models": {
+        "ecmwf": -12.01,
+        "gefs": -9.55,
+        "geps": -11.6,
+        "aifs": -11.31,
+        "icon": -7.83,
+        "ukmo": -6.72,
+        "google": -11.65
       }
     }
   ]

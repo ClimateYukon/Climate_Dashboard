@@ -1,6 +1,6 @@
 {
   "station_id": "MAYO_A",
-  "generated_utc": "2026-12-01T10:00:08+00:00",
+  "generated_utc": "2026-12-02T10:00:08+00:00",
   "meaning": "Forecast snapshot downloaded on the preceding local calendar day",
   "days": [
     {
@@ -281,6 +281,20 @@
         "icon": -17.53,
         "ukmo": -12.08,
         "google": -15.54
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "issue_date_local": "2026-12-02",
+      "downloaded_utc": "2026-12-02T10:00:03+00:00",
+      "models": {
+        "ecmwf": -15.59,
+        "gefs": -12.67,
+        "geps": -19.16,
+        "aifs": -15.17,
+        "icon": -15.27,
+        "ukmo": -10.39,
+        "google": -14.92
       }
     }
   ]

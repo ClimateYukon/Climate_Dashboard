@@ -1,6 +1,6 @@
 {
   "station_id": "TESLIN_AUT",
-  "generated_utc": "2026-12-01T10:00:08+00:00",
+  "generated_utc": "2026-12-02T10:00:08+00:00",
   "meaning": "Forecast snapshot downloaded on the preceding local calendar day",
   "days": [
     {
@@ -281,6 +281,20 @@
         "icon": -7.53,
         "ukmo": -3.79,
         "google": -8.29
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "issue_date_local": "2026-12-02",
+      "downloaded_utc": "2026-12-02T10:00:03+00:00",
+      "models": {
+        "ecmwf": -7.89,
+        "gefs": -4.15,
+        "geps": -11.41,
+        "aifs": -8.82,
+        "icon": -7.34,
+        "ukmo": -3.98,
+        "google": -7.86
       }
     }
   ]
