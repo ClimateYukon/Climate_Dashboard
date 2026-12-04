@@ -1,22 +1,8 @@
 {
   "station_id": "BURWASH_AIRPORT_AUTO",
-  "generated_utc": "2026-12-03T10:00:08+00:00",
+  "generated_utc": "2026-12-04T10:00:08+00:00",
   "meaning": "Forecast snapshot downloaded on the preceding local calendar day",
   "days": [
-    {
-      "date": "2026-11-14",
-      "issue_date_local": "2026-11-13",
-      "downloaded_utc": "2026-11-13T10:00:03+00:00",
-      "models": {
-        "ecmwf": -5.38,
-        "gefs": -5.42,
-        "geps": -7.5,
-        "aifs": -4.24,
-        "icon": -6.54,
-        "ukmo": -4.65,
-        "google": -5.95
-      }
-    },
     {
       "date": "2026-11-15",
       "issue_date_local": "2026-11-14",
@@ -295,6 +281,20 @@
         "icon": -3.64,
         "ukmo": -10.58,
         "google": -5.39
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "issue_date_local": "2026-12-04",
+      "downloaded_utc": "2026-12-04T10:00:03+00:00",
+      "models": {
+        "ecmwf": -8.86,
+        "gefs": -8.68,
+        "geps": -12.72,
+        "aifs": -7.12,
+        "icon": -9.44,
+        "ukmo": -11.55,
+        "google": -7.4
       }
     }
   ]
