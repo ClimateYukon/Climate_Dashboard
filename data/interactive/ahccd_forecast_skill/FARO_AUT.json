@@ -1,22 +1,8 @@
 {
   "station_id": "FARO_AUT",
-  "generated_utc": "2026-12-04T10:00:08+00:00",
+  "generated_utc": "2026-12-07T19:39:25+00:00",
   "meaning": "Forecast snapshot downloaded on the preceding local calendar day",
   "days": [
-    {
-      "date": "2026-11-15",
-      "issue_date_local": "2026-11-14",
-      "downloaded_utc": "2026-11-14T10:00:03+00:00",
-      "models": {
-        "ecmwf": -2.52,
-        "gefs": -3.66,
-        "geps": -5.11,
-        "aifs": -1.6,
-        "icon": -2.86,
-        "ukmo": -2.33,
-        "google": -1.64
-      }
-    },
     {
       "date": "2026-11-16",
       "issue_date_local": "2026-11-15",
@@ -295,6 +281,20 @@
         "icon": -9.22,
         "ukmo": -14.51,
         "google": -9.43
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "issue_date_local": "2026-12-07",
+      "downloaded_utc": "2026-12-07T19:39:19+00:00",
+      "models": {
+        "ecmwf": -11.11,
+        "gefs": -7.07,
+        "geps": -7.14,
+        "aifs": -8.59,
+        "icon": -9.41,
+        "ukmo": -12.98,
+        "google": -8.81
       }
     }
   ]

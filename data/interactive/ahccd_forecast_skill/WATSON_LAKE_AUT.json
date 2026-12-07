@@ -1,22 +1,8 @@
 {
   "station_id": "WATSON_LAKE_AUT",
-  "generated_utc": "2026-12-04T10:00:08+00:00",
+  "generated_utc": "2026-12-07T19:39:25+00:00",
   "meaning": "Forecast snapshot downloaded on the preceding local calendar day",
   "days": [
-    {
-      "date": "2026-11-15",
-      "issue_date_local": "2026-11-14",
-      "downloaded_utc": "2026-11-14T10:00:03+00:00",
-      "models": {
-        "ecmwf": -3.69,
-        "gefs": -4.08,
-        "geps": -5.84,
-        "aifs": -2.78,
-        "icon": -1.92,
-        "ukmo": -1.66,
-        "google": -3.19
-      }
-    },
     {
       "date": "2026-11-16",
       "issue_date_local": "2026-11-15",
@@ -295,6 +281,20 @@
         "icon": -11.49,
         "ukmo": -8.88,
         "google": -10.57
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "issue_date_local": "2026-12-07",
+      "downloaded_utc": "2026-12-07T19:39:19+00:00",
+      "models": {
+        "ecmwf": -12.43,
+        "gefs": -9.17,
+        "geps": -17.29,
+        "aifs": -11.8,
+        "icon": -12.82,
+        "ukmo": -11.78,
+        "google": -12.24
       }
     }
   ]
