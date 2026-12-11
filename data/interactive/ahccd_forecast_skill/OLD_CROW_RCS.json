@@ -1,22 +1,8 @@
 {
   "station_id": "OLD_CROW_RCS",
-  "generated_utc": "2026-12-10T10:00:09+00:00",
+  "generated_utc": "2026-12-11T10:00:08+00:00",
   "meaning": "Forecast snapshot downloaded on the preceding local calendar day",
   "days": [
-    {
-      "date": "2026-11-19",
-      "issue_date_local": "2026-11-18",
-      "downloaded_utc": "2026-11-18T10:00:03+00:00",
-      "models": {
-        "ecmwf": -9.24,
-        "gefs": -12.32,
-        "geps": -13.75,
-        "aifs": -10.1,
-        "icon": -10.23,
-        "ukmo": -11.86,
-        "google": -9.83
-      }
-    },
     {
       "date": "2026-11-20",
       "issue_date_local": "2026-11-19",
@@ -295,6 +281,20 @@
         "icon": -24.76,
         "ukmo": -27.88,
         "google": -21.51
+      }
+    },
+    {
+      "date": "2026-12-12",
+      "issue_date_local": "2026-12-11",
+      "downloaded_utc": "2026-12-11T10:00:03+00:00",
+      "models": {
+        "ecmwf": -22.44,
+        "gefs": -18.33,
+        "geps": -26.67,
+        "aifs": -24.28,
+        "icon": -24.34,
+        "ukmo": -23.09,
+        "google": -23.4
       }
     }
   ]
