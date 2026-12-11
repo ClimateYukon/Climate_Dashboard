@@ -1,6 +1,6 @@
 {
   "station_id": "BURWASH_AIRPORT_AUTO",
-  "generated_utc": "2026-12-11T10:00:08+00:00",
+  "generated_utc": "2026-12-11T11:45:08+00:00",
   "meaning": "Forecast snapshot downloaded on the preceding local calendar day",
   "days": [
     {
@@ -286,9 +286,9 @@
     {
       "date": "2026-12-12",
       "issue_date_local": "2026-12-11",
-      "downloaded_utc": "2026-12-11T10:00:03+00:00",
+      "downloaded_utc": "2026-12-11T11:45:03+00:00",
       "models": {
-        "ecmwf": -6.08,
+        "ecmwf": -5.8,
         "gefs": -9.1,
         "geps": -9.11,
         "aifs": -7.8,
