@@ -1,11 +1,11 @@
 {
-  "created": "2026-12-11",
-  "source_file": "/STORE/Apps_Data/AHCCD_v2/published/full_AHCCD_filled_with_stats_20261211T131000Z.nc",
+  "created": "2026-12-12",
+  "source_file": "/STORE/Apps_Data/AHCCD_v2/published/full_AHCCD_filled_with_stats_20261212T110208Z.nc",
   "baseline": "1991-2020",
   "climatology_period": "1991-01-01 to 2020-12-31",
   "extreme_quantile": 0.99,
   "time_min": "1950-01-01",
-  "time_max": "2026-12-10",
+  "time_max": "2026-12-11",
   "stations": [
     {
       "id": "BURWASH_AIRPORT_AUTO",
