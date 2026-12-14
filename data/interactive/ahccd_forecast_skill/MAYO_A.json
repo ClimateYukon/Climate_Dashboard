@@ -1,22 +1,8 @@
 {
   "station_id": "MAYO_A",
-  "generated_utc": "2026-12-13T10:00:09+00:00",
+  "generated_utc": "2026-12-14T10:00:08+00:00",
   "meaning": "Forecast snapshot downloaded on the preceding local calendar day",
   "days": [
-    {
-      "date": "2026-11-22",
-      "issue_date_local": "2026-11-21",
-      "downloaded_utc": "2026-11-21T10:00:03+00:00",
-      "models": {
-        "ecmwf": -6.6,
-        "gefs": -11.0,
-        "geps": -8.38,
-        "aifs": -10.05,
-        "icon": -6.0,
-        "ukmo": -6.44,
-        "google": -9.89
-      }
-    },
     {
       "date": "2026-11-23",
       "issue_date_local": "2026-11-22",
@@ -295,6 +281,20 @@
         "icon": -8.16,
         "ukmo": -8.78,
         "google": -10.07
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "issue_date_local": "2026-12-14",
+      "downloaded_utc": "2026-12-14T10:00:03+00:00",
+      "models": {
+        "ecmwf": -11.4,
+        "gefs": -12.01,
+        "geps": -12.78,
+        "aifs": -7.97,
+        "icon": -10.35,
+        "ukmo": -10.21,
+        "google": -8.76
       }
     }
   ]
