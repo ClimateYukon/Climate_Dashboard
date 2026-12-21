@@ -1,22 +1,8 @@
 {
   "station_id": "DAWSON",
-  "generated_utc": "2026-12-20T10:00:10+00:00",
+  "generated_utc": "2026-12-21T10:00:09+00:00",
   "meaning": "Forecast snapshot downloaded on the preceding local calendar day",
   "days": [
-    {
-      "date": "2026-11-29",
-      "issue_date_local": "2026-11-28",
-      "downloaded_utc": "2026-11-28T10:00:03+00:00",
-      "models": {
-        "ecmwf": -12.81,
-        "gefs": -15.91,
-        "geps": -13.39,
-        "aifs": -12.13,
-        "icon": -12.46,
-        "ukmo": -11.29,
-        "google": -12.37
-      }
-    },
     {
       "date": "2026-11-30",
       "issue_date_local": "2026-11-29",
@@ -295,6 +281,20 @@
         "icon": -29.67,
         "ukmo": -31.8,
         "google": -27.77
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "issue_date_local": "2026-12-21",
+      "downloaded_utc": "2026-12-21T10:00:03+00:00",
+      "models": {
+        "ecmwf": -25.62,
+        "gefs": -25.48,
+        "geps": -25.51,
+        "aifs": -24.87,
+        "icon": -24.08,
+        "ukmo": -25.6,
+        "google": -27.52
       }
     }
   ]
