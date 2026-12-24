@@ -1,22 +1,8 @@
 {
   "station_id": "IVVAVIK_NAT_PARK",
-  "generated_utc": "2026-12-23T10:00:09+00:00",
+  "generated_utc": "2026-12-24T10:00:09+00:00",
   "meaning": "Forecast snapshot downloaded on the preceding local calendar day",
   "days": [
-    {
-      "date": "2026-12-02",
-      "issue_date_local": "2026-12-01",
-      "downloaded_utc": "2026-12-01T10:00:03+00:00",
-      "models": {
-        "ecmwf": -23.47,
-        "gefs": -19.0,
-        "geps": -21.66,
-        "aifs": -22.32,
-        "icon": -18.57,
-        "ukmo": -26.21,
-        "google": -21.97
-      }
-    },
     {
       "date": "2026-12-03",
       "issue_date_local": "2026-12-02",
@@ -295,6 +281,20 @@
         "icon": -16.13,
         "ukmo": -22.89,
         "google": -17.62
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "issue_date_local": "2026-12-24",
+      "downloaded_utc": "2026-12-24T10:00:03+00:00",
+      "models": {
+        "ecmwf": -23.81,
+        "gefs": -21.16,
+        "geps": -16.72,
+        "aifs": -19.27,
+        "icon": -21.78,
+        "ukmo": -22.81,
+        "google": -19.82
       }
     }
   ]

@@ -1,22 +1,8 @@
 {
   "station_id": "PELLY_RANCH_FORT_SELKIRK",
-  "generated_utc": "2026-12-23T10:00:09+00:00",
+  "generated_utc": "2026-12-24T10:00:09+00:00",
   "meaning": "Forecast snapshot downloaded on the preceding local calendar day",
   "days": [
-    {
-      "date": "2026-12-02",
-      "issue_date_local": "2026-12-01",
-      "downloaded_utc": "2026-12-01T10:00:03+00:00",
-      "models": {
-        "ecmwf": -14.81,
-        "gefs": -12.34,
-        "geps": -15.38,
-        "aifs": -13.99,
-        "icon": -17.9,
-        "ukmo": -12.59,
-        "google": -14.86
-      }
-    },
     {
       "date": "2026-12-03",
       "issue_date_local": "2026-12-02",
@@ -295,6 +281,20 @@
         "icon": -9.7,
         "ukmo": -9.56,
         "google": -9.65
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "issue_date_local": "2026-12-24",
+      "downloaded_utc": "2026-12-24T10:00:03+00:00",
+      "models": {
+        "ecmwf": -15.06,
+        "gefs": -16.65,
+        "geps": -17.7,
+        "aifs": -15.28,
+        "icon": -17.18,
+        "ukmo": -14.9,
+        "google": -15.42
       }
     }
   ]
