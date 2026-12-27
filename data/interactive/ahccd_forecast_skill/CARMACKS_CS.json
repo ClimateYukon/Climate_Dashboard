@@ -1,22 +1,8 @@
 {
   "station_id": "CARMACKS_CS",
-  "generated_utc": "2026-12-26T10:00:08+00:00",
+  "generated_utc": "2026-12-27T10:00:09+00:00",
   "meaning": "Forecast snapshot downloaded on the preceding local calendar day",
   "days": [
-    {
-      "date": "2026-12-05",
-      "issue_date_local": "2026-12-04",
-      "downloaded_utc": "2026-12-04T10:00:03+00:00",
-      "models": {
-        "ecmwf": -11.83,
-        "gefs": -9.14,
-        "geps": -11.54,
-        "aifs": -9.71,
-        "icon": -8.72,
-        "ukmo": -8.1,
-        "google": -10.23
-      }
-    },
     {
       "date": "2026-12-08",
       "issue_date_local": "2026-12-07",
@@ -295,6 +281,20 @@
         "icon": -17.14,
         "ukmo": -17.19,
         "google": -17.47
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "issue_date_local": "2026-12-27",
+      "downloaded_utc": "2026-12-27T10:00:03+00:00",
+      "models": {
+        "ecmwf": -15.98,
+        "gefs": -15.12,
+        "geps": -17.32,
+        "aifs": -13.0,
+        "icon": -14.1,
+        "ukmo": -14.38,
+        "google": -13.09
       }
     }
   ]
