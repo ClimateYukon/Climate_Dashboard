@@ -1,22 +1,8 @@
 {
   "station_id": "HAINES_JUNCTION",
-  "generated_utc": "2026-12-29T10:00:09+00:00",
+  "generated_utc": "2026-12-30T10:00:08+00:00",
   "meaning": "Forecast snapshot downloaded on the preceding local calendar day",
   "days": [
-    {
-      "date": "2026-12-10",
-      "issue_date_local": "2026-12-09",
-      "downloaded_utc": "2026-12-09T10:00:03+00:00",
-      "models": {
-        "ecmwf": -11.5,
-        "gefs": -9.58,
-        "geps": -9.95,
-        "aifs": -7.46,
-        "icon": -8.11,
-        "ukmo": -10.15,
-        "google": -8.25
-      }
-    },
     {
       "date": "2026-12-11",
       "issue_date_local": "2026-12-10",
@@ -295,6 +281,20 @@
         "icon": -11.51,
         "ukmo": -12.72,
         "google": -10.17
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "issue_date_local": "2026-12-30",
+      "downloaded_utc": "2026-12-30T10:00:03+00:00",
+      "models": {
+        "ecmwf": -16.0,
+        "gefs": -12.43,
+        "geps": -16.9,
+        "aifs": -12.08,
+        "icon": -10.59,
+        "ukmo": -12.23,
+        "google": -10.85
       }
     }
   ]
