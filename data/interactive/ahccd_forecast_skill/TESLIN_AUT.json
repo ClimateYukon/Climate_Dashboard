@@ -1,22 +1,8 @@
 {
   "station_id": "TESLIN_AUT",
-  "generated_utc": "2026-12-31T10:00:09+00:00",
+  "generated_utc": "2027-01-01T10:00:09+00:00",
   "meaning": "Forecast snapshot downloaded on the preceding local calendar day",
   "days": [
-    {
-      "date": "2026-12-12",
-      "issue_date_local": "2026-12-11",
-      "downloaded_utc": "2026-12-11T11:45:03+00:00",
-      "models": {
-        "ecmwf": -6.89,
-        "gefs": -8.88,
-        "geps": -8.46,
-        "aifs": -6.61,
-        "icon": -8.5,
-        "ukmo": -4.58,
-        "google": -6.7
-      }
-    },
     {
       "date": "2026-12-13",
       "issue_date_local": "2026-12-12",
@@ -295,6 +281,20 @@
         "icon": -15.28,
         "ukmo": -15.32,
         "google": -11.15
+      }
+    },
+    {
+      "date": "2027-01-02",
+      "issue_date_local": "2027-01-01",
+      "downloaded_utc": "2027-01-01T10:00:04+00:00",
+      "models": {
+        "ecmwf": -16.46,
+        "gefs": -15.14,
+        "geps": -19.63,
+        "aifs": -16.55,
+        "icon": -19.6,
+        "ukmo": -16.11,
+        "google": -13.71
       }
     }
   ]
